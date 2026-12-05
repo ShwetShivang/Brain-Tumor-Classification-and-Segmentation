@@ -84,7 +84,7 @@ Verify      Training    tation      ability     Training    (GAN/VAE/   Experime
 ## 📁 Project Structure
 
 ```
-AI-Based-Brain-Tumor-Detection/
+Brain-Tumor-Classification-and-Segmentation/
 │
 ├── configs/                          # YAML configuration files
 │   ├── base.yaml                     # Global settings, dataset paths, seeds
@@ -182,8 +182,10 @@ AI-Based-Brain-Tumor-Detection/
 ### Step 1: Clone the Repository
 
 ```bash
-git clone https://github.com/ShwetShivang/AI-Based-Brain-Tumor-Detection.git
-cd AI-Based-Brain-Tumor-Detection
+git lfs install
+git clone https://github.com/ShwetShivang/Brain-Tumor-Classification-and-Segmentation.git
+cd Brain-Tumor-Classification-and-Segmentation
+git lfs pull
 ```
 
 ### Step 2: Create Virtual Environment
@@ -587,3 +589,9 @@ python -m src.eval.evaluate_robustness --clean data/benchmarks/nickparvar_advers
 ```
 
 Measured held-out results are in `results/robustness/gate_evaluation.md`: classifier accuracy 96.1% on the held-out half of Testing (unchanged by the screen; see the duplicate caveat under Results), 4.5% of input-valid clean scans flagged, PGD detected 84-98%, FGSM 27-39%, Square (1,000 queries) 68%. All attacks are gate-unaware; adaptive attacks are not evaluated, so this is a screen, not a certified defense. Results for the previous checkpoint are kept in `results/robustness/superseded_cnn_v1_per_image_split`, earlier probability-squeeze results in `results/robustness/superseded_v*`. After retraining the CNN, run `python scripts/recalibrate_gate.py --candidate <checkpoint> --tag <old-name>`: thresholds and white-box fixtures belong to one checkpoint.
+
+## Included artifacts
+
+The three deployed checkpoints use Git LFS. The built dashboard is in frontend/dist. The project guide and architecture diagrams are in docs. Download the original datasets for training and the full test sets. For local narrative reports, install Ollama and run the following command.
+
+    ollama pull qwen3:8b
