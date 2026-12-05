@@ -1,0 +1,13 @@
+{
+  "squeeze_l1_threshold": 1.9999999238776172,
+  "rule": "smallest observed max-squeeze-L1 with total clean calibration rejection <= target",
+  "clean_calibration_samples": 750,
+  "input_invalid": 45,
+  "target_clean_rejection": 0.05,
+  "checkpoint": {
+    "path": "checkpoints/cnn_best.pth",
+    "sha256": "d8c3819b7f870c4a50ca0393c3fe6b97e3c1b06a79ac361065c66a0188d8b5d1"
+  },
+  "calibration_ids_sha256": "ad6381384f147c1917ce7713f4e0817a08acdc79a2db6ed36ee3e2497e80bb4c",
+  "frozen_utc": "2026-11-21T17:25:18+00:00"
+}

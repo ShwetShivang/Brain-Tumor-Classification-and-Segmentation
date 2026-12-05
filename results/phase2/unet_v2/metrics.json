@@ -1,0 +1,174 @@
+{
+  "checkpoint": "checkpoints\\candidates\\unet_v2.pth",
+  "best_epoch": 13,
+  "validation": {
+    "dice": 0.8489241673133276,
+    "iou": 0.7743945131028369,
+    "tumor_slices": 15462,
+    "tumor_free_slices": 3752,
+    "false_positive_slice_rate": 0.06609808102345416
+  },
+  "val_cases": 250,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.4730294374639731,
+      "dice": 0.795732098951398,
+      "iou": 0.7029631630232385,
+      "tumor_slices": 15462,
+      "tumor_free_slices": 3752,
+      "false_positive_slice_rate": 0.20122601279317698,
+      "score": 0.6951190925548094
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.18634520792337722,
+      "dice": 0.7839139152152207,
+      "iou": 0.7028351368213183,
+      "tumor_slices": 15462,
+      "tumor_free_slices": 3752,
+      "false_positive_slice_rate": 0.1644456289978678,
+      "score": 0.7016911007162868
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.1387486671124413,
+      "dice": 0.7841169861522497,
+      "iou": 0.7060553386111134,
+      "tumor_slices": 15462,
+      "tumor_free_slices": 3752,
+      "false_positive_slice_rate": 0.07196162046908315,
+      "score": 0.7481361759177081
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.12375904804169177,
+      "dice": 0.8247240342025669,
+      "iou": 0.7418201544376494,
+      "tumor_slices": 15462,
+      "tumor_free_slices": 3752,
+      "false_positive_slice_rate": 0.19456289978678037,
+      "score": 0.7274425843091767
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.12256419922254001,
+      "dice": 0.824741886147817,
+      "iou": 0.739155711593255,
+      "tumor_slices": 15462,
+      "tumor_free_slices": 3752,
+      "false_positive_slice_rate": 0.3837953091684435,
+      "score": 0.6328442315635951
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.11793971374996698,
+      "dice": 0.8328552213077034,
+      "iou": 0.7516164890204486,
+      "tumor_slices": 15462,
+      "tumor_free_slices": 3752,
+      "false_positive_slice_rate": 0.1497867803837953,
+      "score": 0.7579618311158057
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.11312166378379122,
+      "dice": 0.8234429266497728,
+      "iou": 0.7430177014986061,
+      "tumor_slices": 15462,
+      "tumor_free_slices": 3752,
+      "false_positive_slice_rate": 0.07942430703624734,
+      "score": 0.7837307731316492
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.10648064954423027,
+      "dice": 0.8312095487347243,
+      "iou": 0.7511128711982727,
+      "tumor_slices": 15462,
+      "tumor_free_slices": 3752,
+      "false_positive_slice_rate": 0.1505863539445629,
+      "score": 0.7559163717624429
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.10684089913662113,
+      "dice": 0.8480925843965413,
+      "iou": 0.7670540230311904,
+      "tumor_slices": 15462,
+      "tumor_free_slices": 3752,
+      "false_positive_slice_rate": 0.2995735607675906,
+      "score": 0.698305804012746
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.09927041285543076,
+      "dice": 0.838891492376535,
+      "iou": 0.7611839887257215,
+      "tumor_slices": 15462,
+      "tumor_free_slices": 3752,
+      "false_positive_slice_rate": 0.10554371002132196,
+      "score": 0.7861196373658741
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.0927464053782226,
+      "dice": 0.8468196109524415,
+      "iou": 0.7710171317801052,
+      "tumor_slices": 15462,
+      "tumor_free_slices": 3752,
+      "false_positive_slice_rate": 0.1052771855010661,
+      "score": 0.7941810182019085
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.0929425568692585,
+      "dice": 0.8514918473217544,
+      "iou": 0.7750269786187062,
+      "tumor_slices": 15462,
+      "tumor_free_slices": 3752,
+      "false_positive_slice_rate": 0.12260127931769722,
+      "score": 0.7901912076629058
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.09083186388174777,
+      "dice": 0.8489241673133276,
+      "iou": 0.7743945131028369,
+      "tumor_slices": 15462,
+      "tumor_free_slices": 3752,
+      "false_positive_slice_rate": 0.06609808102345416,
+      "score": 0.8158751268016006
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.08676620563064784,
+      "dice": 0.8500805703689162,
+      "iou": 0.7747253485531378,
+      "tumor_slices": 15462,
+      "tumor_free_slices": 3752,
+      "false_positive_slice_rate": 0.07755863539445629,
+      "score": 0.8113012526716881
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.0885693116457447,
+      "dice": 0.852390292652945,
+      "iou": 0.7771788161842348,
+      "tumor_slices": 15462,
+      "tumor_free_slices": 3752,
+      "false_positive_slice_rate": 0.09008528784648187,
+      "score": 0.807347648729704
+    },
+    {
+      "epoch": 16,
+      "train_loss": 0.08815383788878088,
+      "dice": 0.8530844707765257,
+      "iou": 0.7778496517219269,
+      "tumor_slices": 15462,
+      "tumor_free_slices": 3752,
+      "false_positive_slice_rate": 0.09275053304904052,
+      "score": 0.8067092042520054
+    }
+  ]
+}

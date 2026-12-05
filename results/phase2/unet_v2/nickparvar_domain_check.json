@@ -1,0 +1,22 @@
+{
+  "glioma": {
+    "images": 400,
+    "share_with_predicted_tumor": 0.605,
+    "median_area_fraction": 0.00626373291015625
+  },
+  "meningioma": {
+    "images": 400,
+    "share_with_predicted_tumor": 0.9275,
+    "median_area_fraction": 0.021632050242538753
+  },
+  "notumor": {
+    "images": 400,
+    "share_with_predicted_tumor": 0.54,
+    "median_area_fraction": 0.002260356579507904
+  },
+  "pituitary": {
+    "images": 400,
+    "share_with_predicted_tumor": 0.62,
+    "median_area_fraction": 0.0037994384765625
+  }
+}

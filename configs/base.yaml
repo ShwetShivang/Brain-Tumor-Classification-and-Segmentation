@@ -1,0 +1,76 @@
+# Base configuration for Brain Tumor Detection project
+project:
+  name: "AI-Based Brain Tumor Detection"
+  seed: 42
+  device: "auto"  # auto-detect GPU/CPU
+  mixed_precision: true
+  num_workers: 2
+
+paths:
+  data_raw: "data/raw"
+  data_processed: "data/processed"
+  checkpoints: "checkpoints"
+  results: "results"
+  runs: "runs"  # TensorBoard logs
+
+datasets:
+  nickparvar:
+    kaggle_id: "masoudnickparvar/brain-tumor-mri-dataset"
+    raw_dir: "data/raw/nickparvar"
+    classes: ["glioma", "meningioma", "notumor", "pituitary"]
+    expected_count: 7023
+    image_size: 224
+    train_split: 0.7
+    val_split: 0.15
+    test_split: 0.15
+    group_split: true            # keep exact/near-duplicate Training slices on one side of train/val
+    dedup_hamming_radius: 2      # dHash bits; radius 4 chains 1,494 Training images into one group
+
+  brats2021:
+    kaggle_id: "dschettler8845/brats-2021-task1"
+    raw_dir: "data/raw/brats2021"
+    expected_count: 1251  # all labeled challenge training cases
+    image_size: 256
+    modalities: ["flair", "t1", "t1ce", "t2"]
+    primary_modality: "flair"
+    train_split: 0.8
+    val_split: 0.2
+
+  figshare:
+    article_id: 1512427
+    raw_dir: "data/raw/figshare"
+    processed_dir: "data/processed/figshare"
+    classes: ["meningioma", "glioma", "pituitary"]
+    expected_count: 3064
+
+  br35h:
+    kaggle_id: "ahmedhamada0/brain-tumor-detection"
+    raw_dir: "data/raw/br35h"
+    classes: ["yes", "no"]
+    expected_count: 3000  # approximate
+
+# Stage 1 of the upload pipeline: robustness screen (pass/block only).
+# Stage 2 (classification, Grad-CAM, U-Net, report) is unchanged and runs only after a pass.
+upload_security:
+  logit_drift_threshold: 1.552100121974945      # max CNN logit change under bit-depth / median / JPEG squeezing
+  min_confidence_margin: 1.099236037582159       # top-1 minus runner-up logit; lower is suspicious
+  noise_collapse_threshold: 0.40093548946949265    # relative margin drop under Gaussian noise
+  noise_sigma: 2.0                  # 8-bit intensity units
+  noise_samples: 16
+  model_agreement_check: false     # CNN/ViT agreement as an extra signal; threshold below is not calibrated
+  model_disagreement_threshold: 0.35
+  require_model_agreement: false  # true -> screening unavailable without vit_best.pth
+  threshold_provenance: "results/robustness/frozen_thresholds.json (joint 5% clean flag target on 705 input-valid calibration scans; signals chosen on the calibration-split dev set; cnn_best.pth sha256 672e58da5fd7; frozen 2026-11-24T14:49:22+00:00)"
+
+# Detailed narrative report written by a local LLM (src/report/narrative.py). The LLM only rewrites the
+# structured report; every number it writes is checked against it, otherwise the template report is used.
+report_llm:
+  enabled: true
+  backend: "ollama"
+  url: "http://127.0.0.1:11434"   # overridden by env NEUROLENS_LLM_URL (e.g. an SSH tunnel on port 11435)
+  model: "qwen3:8b"
+  temperature: 0.2
+  max_tokens: 2048
+  context_tokens: 8192
+  timeout_s: 300
+  retries: 1

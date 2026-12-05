@@ -1,0 +1,38 @@
+# Vision Transformer Configuration (Phase 4)
+model:
+  name: "vit_base_patch16_224"
+  pretrained: true
+  num_classes: 4
+  dropout: 0.1
+
+training:
+  batch_size: 32
+  epochs: 20
+  learning_rate: 0.0001         # head LR; earlier layers are scaled by layer_decay
+  min_learning_rate: 0.000001
+  weight_decay: 0.05
+  optimizer: "adamw"
+  scheduler: "cosine"           # linear warmup, then cosine, stepped per iteration
+  warmup_epochs: 2
+  early_stopping_patience: 6
+  gradient_clip_max_norm: 1.0
+  label_smoothing: 0.1
+  class_weights: true
+  layer_decay: 0.75             # layer-wise LR decay
+  ema_decay: 0.999
+  selection_metric: "macro_f1"
+
+augmentation:
+  train:
+    horizontal_flip: 0.5
+    vertical_flip: 0.0
+    rotation_limit: 15
+    scale_limit: 0.1
+    translate_limit: 0.05
+    brightness_limit: 0.2
+    contrast_limit: 0.2
+    random_erasing: 0.25
+    mixup_alpha: 0.2
+    normalize: true
+  val:
+    normalize: true

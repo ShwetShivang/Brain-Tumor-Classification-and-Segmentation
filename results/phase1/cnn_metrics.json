@@ -1,0 +1,71 @@
+{
+    "model_type": "cnn",
+    "checkpoint": "checkpoints/cnn_best.pth",
+    "split": "test",
+    "num_samples": 1600,
+    "overall_accuracy": 0.96375,
+    "weighted_f1": 0.9631612323136503,
+    "macro_f1": 0.9631612323136503,
+    "macro_precision": 0.9656344892325971,
+    "macro_recall": 0.96375,
+    "inference_time_ms_per_image": 19.73386213183403,
+    "total_params": 4012672,
+    "per_class_accuracy": {
+        "glioma": 0.8675,
+        "meningioma": 0.99,
+        "notumor": 1.0,
+        "pituitary": 0.9975
+    },
+    "classification_report": {
+        "glioma": {
+            "precision": 0.994269340974212,
+            "recall": 0.8675,
+            "f1-score": 0.9265687583444593,
+            "support": 400.0
+        },
+        "meningioma": {
+            "precision": 0.9187935034802784,
+            "recall": 0.99,
+            "f1-score": 0.9530685920577617,
+            "support": 400.0
+        },
+        "notumor": {
+            "precision": 0.9569377990430622,
+            "recall": 1.0,
+            "f1-score": 0.9779951100244498,
+            "support": 400.0
+        },
+        "pituitary": {
+            "precision": 0.9925373134328358,
+            "recall": 0.9975,
+            "f1-score": 0.9950124688279302,
+            "support": 400.0
+        },
+        "accuracy": 0.96375,
+        "macro avg": {
+            "precision": 0.9656344892325971,
+            "recall": 0.96375,
+            "f1-score": 0.9631612323136503,
+            "support": 1600.0
+        },
+        "weighted avg": {
+            "precision": 0.9656344892325971,
+            "recall": 0.96375,
+            "f1-score": 0.9631612323136503,
+            "support": 1600.0
+        }
+    },
+    "train_near_duplicates": {
+        "method": "SHA-256 match or dHash Hamming distance <= 2 to any Training image",
+        "with_training_duplicate": {
+            "num_samples": 578,
+            "accuracy": 0.9913494809688581,
+            "macro_f1": 0.979719980065041
+        },
+        "without_training_duplicate": {
+            "num_samples": 1022,
+            "accuracy": 0.9481409001956947,
+            "macro_f1": 0.9107373057033479
+        }
+    }
+}

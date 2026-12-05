@@ -1,0 +1,132 @@
+{
+  "meta": {
+    "checkpoint": "checkpoints/cnn_best.pth",
+    "figshare_train": 2130,
+    "figshare_test": 478,
+    "finetune_images": 426,
+    "finetune_epochs": 3,
+    "lr": 1e-05,
+    "test_with_nickparvar_training_overlap": 243,
+    "dedup_radius": 2
+  },
+  "results": {
+    "Zero-shot": {
+      "full_test": {
+        "num_samples": 478,
+        "accuracy": 0.99581589958159,
+        "macro_f1": 0.9952928618442368,
+        "weighted_f1": 0.9958144895040617,
+        "per_class_f1": {
+          "meningioma": 0.9963636363636363,
+          "glioma": 0.9977116704805492,
+          "pituitary": 0.9918032786885246
+        },
+        "confusion_matrix": [
+          [
+            137,
+            0,
+            1
+          ],
+          [
+            0,
+            218,
+            0
+          ],
+          [
+            0,
+            1,
+            121
+          ]
+        ]
+      },
+      "without_nickparvar_training_overlap": {
+        "num_samples": 235,
+        "accuracy": 0.9957446808510638,
+        "macro_f1": 0.9925557870741394,
+        "weighted_f1": 0.9957087594734108,
+        "per_class_f1": {
+          "meningioma": 1.0,
+          "glioma": 0.997275204359673,
+          "pituitary": 0.9803921568627451
+        },
+        "confusion_matrix": [
+          [
+            26,
+            0,
+            0
+          ],
+          [
+            0,
+            183,
+            0
+          ],
+          [
+            0,
+            1,
+            25
+          ]
+        ]
+      },
+      "share_predicted_notumor_4class": 0.0
+    },
+    "Fine-tuned": {
+      "full_test": {
+        "num_samples": 478,
+        "accuracy": 0.99581589958159,
+        "macro_f1": 0.9952928618442368,
+        "weighted_f1": 0.9958144895040617,
+        "per_class_f1": {
+          "meningioma": 0.9963636363636363,
+          "glioma": 0.9977116704805492,
+          "pituitary": 0.9918032786885246
+        },
+        "confusion_matrix": [
+          [
+            137,
+            0,
+            1
+          ],
+          [
+            0,
+            218,
+            0
+          ],
+          [
+            0,
+            1,
+            121
+          ]
+        ]
+      },
+      "without_nickparvar_training_overlap": {
+        "num_samples": 235,
+        "accuracy": 0.9957446808510638,
+        "macro_f1": 0.9925557870741394,
+        "weighted_f1": 0.9957087594734108,
+        "per_class_f1": {
+          "meningioma": 1.0,
+          "glioma": 0.997275204359673,
+          "pituitary": 0.9803921568627451
+        },
+        "confusion_matrix": [
+          [
+            26,
+            0,
+            0
+          ],
+          [
+            0,
+            183,
+            0
+          ],
+          [
+            0,
+            1,
+            25
+          ]
+        ]
+      },
+      "share_predicted_notumor_4class": 0.0
+    }
+  }
+}

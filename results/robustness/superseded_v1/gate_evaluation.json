@@ -1,0 +1,824 @@
+{
+  "generated_utc": "2026-11-21T17:33:52+00:00",
+  "checkpoint": {
+    "path": "checkpoints/cnn_best.pth",
+    "sha256": "d8c3819b7f870c4a50ca0393c3fe6b97e3c1b06a79ac361065c66a0188d8b5d1"
+  },
+  "preprocessing": "decode to 8-bit RGB, resize 224x224, ImageNet normalization",
+  "benchmark": {
+    "manifest": "data/benchmarks/nickparvar_adversarial/manifest.json",
+    "threat_model": {
+      "norm": "Linf",
+      "space": "8-bit pixels at original resolution, same perturbation on all RGB channels",
+      "budgets": [
+        2,
+        4,
+        8
+      ],
+      "goal": "untargeted misclassification",
+      "knowledge": {
+        "FGSM": "white-box",
+        "PGD": "white-box",
+        "Square": "black-box (scores)"
+      },
+      "adaptive_to_gate": false,
+      "differentiable_preprocessing": "torch bilinear resize (align_corners=False) + ImageNet normalization"
+    },
+    "generated_utc": "2026-11-21T17:23:19+00:00"
+  },
+  "split": {
+    "images": 1600,
+    "groups": 1179,
+    "duplicate_groups": 169,
+    "hamming_radius": 4,
+    "groups_with_training_near_duplicates": {
+      "calibration": 258,
+      "held_out": 261
+    }
+  },
+  "checks_available": {
+    "input_validation": true,
+    "feature_squeezing": [
+      "squeeze_bit_depth",
+      "squeeze_median_3x3",
+      "squeeze_jpeg_q80"
+    ],
+    "cnn_vit_agreement": "Not evaluated (no ViT checkpoint)",
+    "randomized_smoothing": "Not evaluated"
+  },
+  "frozen_threshold": {
+    "squeeze_l1_threshold": 1.9999999238776172,
+    "rule": "smallest observed max-squeeze-L1 with total clean calibration rejection <= target",
+    "clean_calibration_samples": 750,
+    "input_invalid": 45,
+    "target_clean_rejection": 0.05,
+    "checkpoint": {
+      "path": "checkpoints/cnn_best.pth",
+      "sha256": "d8c3819b7f870c4a50ca0393c3fe6b97e3c1b06a79ac361065c66a0188d8b5d1"
+    },
+    "calibration_ids_sha256": "ad6381384f147c1917ce7713f4e0817a08acdc79a2db6ed36ee3e2497e80bb4c",
+    "frozen_utc": "2026-11-21T17:25:18+00:00"
+  },
+  "calibration_clean": {
+    "samples": 750,
+    "without_gate": {
+      "accuracy": 0.9586666666666667
+    },
+    "with_gate": {
+      "acceptance_rate": 0.94,
+      "rejection_rate": 0.06000000000000005,
+      "rejected_invalid_input": 0.06,
+      "rejected_suspected": 0.0,
+      "accuracy_among_accepted": 0.9631205673758865,
+      "all_scans": {
+        "correct_and_accepted": 0.9053333333333333,
+        "wrong_and_accepted": 0.034666666666666665,
+        "abstained": 0.06000000000000005
+      }
+    },
+    "per_class": {
+      "glioma": {
+        "samples": 173,
+        "recall_without_gate": 0.8208092485549133,
+        "acceptance_rate": 0.9710982658959537,
+        "recall_with_gate_abstentions_as_misses": 0.8208092485549133,
+        "recall_among_accepted": 0.8452380952380952
+      },
+      "meningioma": {
+        "samples": 174,
+        "recall_without_gate": 1.0,
+        "acceptance_rate": 0.9195402298850575,
+        "recall_with_gate_abstentions_as_misses": 0.9195402298850575,
+        "recall_among_accepted": 1.0
+      },
+      "notumor": {
+        "samples": 210,
+        "recall_without_gate": 1.0,
+        "acceptance_rate": 0.8761904761904762,
+        "recall_with_gate_abstentions_as_misses": 0.8761904761904762,
+        "recall_among_accepted": 1.0
+      },
+      "pituitary": {
+        "samples": 193,
+        "recall_without_gate": 1.0,
+        "acceptance_rate": 1.0,
+        "recall_with_gate_abstentions_as_misses": 1.0,
+        "recall_among_accepted": 1.0
+      }
+    }
+  },
+  "held_out_clean": {
+    "samples": 718,
+    "without_gate": {
+      "accuracy": 0.9317548746518106
+    },
+    "with_gate": {
+      "acceptance_rate": 0.9387186629526463,
+      "rejection_rate": 0.06128133704735372,
+      "rejected_invalid_input": 0.06128133704735376,
+      "rejected_suspected": 0.0,
+      "accuracy_among_accepted": 0.9406528189910979,
+      "all_scans": {
+        "correct_and_accepted": 0.883008356545961,
+        "wrong_and_accepted": 0.055710306406685235,
+        "abstained": 0.06128133704735372
+      }
+    },
+    "per_class": {
+      "glioma": {
+        "samples": 185,
+        "recall_without_gate": 0.7621621621621621,
+        "acceptance_rate": 0.9513513513513514,
+        "recall_with_gate_abstentions_as_misses": 0.7621621621621621,
+        "recall_among_accepted": 0.8011363636363636
+      },
+      "meningioma": {
+        "samples": 179,
+        "recall_without_gate": 0.994413407821229,
+        "acceptance_rate": 0.9050279329608939,
+        "recall_with_gate_abstentions_as_misses": 0.8994413407821229,
+        "recall_among_accepted": 0.9938271604938271
+      },
+      "notumor": {
+        "samples": 160,
+        "recall_without_gate": 1.0,
+        "acceptance_rate": 0.89375,
+        "recall_with_gate_abstentions_as_misses": 0.89375,
+        "recall_among_accepted": 1.0
+      },
+      "pituitary": {
+        "samples": 194,
+        "recall_without_gate": 0.979381443298969,
+        "acceptance_rate": 0.9948453608247423,
+        "recall_with_gate_abstentions_as_misses": 0.9742268041237113,
+        "recall_among_accepted": 0.9792746113989638
+      }
+    }
+  },
+  "held_out_clean_legacy_threshold_0.30": {
+    "samples": 718,
+    "without_gate": {
+      "accuracy": 0.9317548746518106
+    },
+    "with_gate": {
+      "acceptance_rate": 0.8746518105849582,
+      "rejection_rate": 0.12534818941504178,
+      "rejected_invalid_input": 0.06128133704735376,
+      "rejected_suspected": 0.06406685236768803,
+      "accuracy_among_accepted": 0.9729299363057324,
+      "all_scans": {
+        "correct_and_accepted": 0.850974930362117,
+        "wrong_and_accepted": 0.023676880222841225,
+        "abstained": 0.12534818941504178
+      }
+    },
+    "per_class": {
+      "glioma": {
+        "samples": 185,
+        "recall_without_gate": 0.7621621621621621,
+        "acceptance_rate": 0.8216216216216217,
+        "recall_with_gate_abstentions_as_misses": 0.7405405405405405,
+        "recall_among_accepted": 0.9013157894736842
+      },
+      "meningioma": {
+        "samples": 179,
+        "recall_without_gate": 0.994413407821229,
+        "acceptance_rate": 0.8324022346368715,
+        "recall_with_gate_abstentions_as_misses": 0.8324022346368715,
+        "recall_among_accepted": 1.0
+      },
+      "notumor": {
+        "samples": 160,
+        "recall_without_gate": 1.0,
+        "acceptance_rate": 0.89375,
+        "recall_with_gate_abstentions_as_misses": 0.89375,
+        "recall_among_accepted": 1.0
+      },
+      "pituitary": {
+        "samples": 194,
+        "recall_without_gate": 0.979381443298969,
+        "acceptance_rate": 0.9484536082474226,
+        "recall_with_gate_abstentions_as_misses": 0.9381443298969072,
+        "recall_among_accepted": 0.9891304347826086
+      }
+    }
+  },
+  "clean_fixture_subset": {
+    "samples": 200,
+    "without_gate": {
+      "accuracy": 0.965
+    },
+    "with_gate": {
+      "acceptance_rate": 1.0,
+      "rejection_rate": 0.0,
+      "rejected_invalid_input": 0.0,
+      "rejected_suspected": 0.0,
+      "accuracy_among_accepted": 0.965,
+      "all_scans": {
+        "correct_and_accepted": 0.965,
+        "wrong_and_accepted": 0.035,
+        "abstained": 0.0
+      }
+    },
+    "per_class": {
+      "glioma": {
+        "samples": 50,
+        "recall_without_gate": 0.9,
+        "acceptance_rate": 1.0,
+        "recall_with_gate_abstentions_as_misses": 0.9,
+        "recall_among_accepted": 0.9
+      },
+      "meningioma": {
+        "samples": 50,
+        "recall_without_gate": 0.98,
+        "acceptance_rate": 1.0,
+        "recall_with_gate_abstentions_as_misses": 0.98,
+        "recall_among_accepted": 0.98
+      },
+      "notumor": {
+        "samples": 50,
+        "recall_without_gate": 1.0,
+        "acceptance_rate": 1.0,
+        "recall_with_gate_abstentions_as_misses": 1.0,
+        "recall_among_accepted": 1.0
+      },
+      "pituitary": {
+        "samples": 50,
+        "recall_without_gate": 0.98,
+        "acceptance_rate": 1.0,
+        "recall_with_gate_abstentions_as_misses": 0.98,
+        "recall_among_accepted": 0.98
+      }
+    }
+  },
+  "attacks": {
+    "FGSM_linf2": {
+      "family": "single-step white-box",
+      "samples": 200,
+      "attack_success_without_gate": 0.91,
+      "detection_rate": 0.0,
+      "detected_invalid_input": 0.0,
+      "detection_rate_on_successful_attacks": 0.0,
+      "residual_misclassification_among_accepted": 0.91,
+      "residual_misclassification_over_all": 0.91
+    },
+    "FGSM_linf4": {
+      "family": "single-step white-box",
+      "samples": 200,
+      "attack_success_without_gate": 0.93,
+      "detection_rate": 0.0,
+      "detected_invalid_input": 0.0,
+      "detection_rate_on_successful_attacks": 0.0,
+      "residual_misclassification_among_accepted": 0.93,
+      "residual_misclassification_over_all": 0.93
+    },
+    "FGSM_linf8": {
+      "family": "single-step white-box",
+      "samples": 200,
+      "attack_success_without_gate": 0.87,
+      "detection_rate": 0.0050000000000000044,
+      "detected_invalid_input": 0.005,
+      "detection_rate_on_successful_attacks": 0.0,
+      "residual_misclassification_among_accepted": 0.8743718592964824,
+      "residual_misclassification_over_all": 0.87
+    },
+    "PGD_linf2": {
+      "family": "iterative white-box",
+      "samples": 200,
+      "attack_success_without_gate": 1.0,
+      "detection_rate": 0.010000000000000009,
+      "detected_invalid_input": 0.0,
+      "detection_rate_on_successful_attacks": 0.01,
+      "residual_misclassification_among_accepted": 1.0,
+      "residual_misclassification_over_all": 0.99
+    },
+    "PGD_linf4": {
+      "family": "iterative white-box",
+      "samples": 200,
+      "attack_success_without_gate": 1.0,
+      "detection_rate": 0.010000000000000009,
+      "detected_invalid_input": 0.0,
+      "detection_rate_on_successful_attacks": 0.01,
+      "residual_misclassification_among_accepted": 1.0,
+      "residual_misclassification_over_all": 0.99
+    },
+    "PGD_linf8": {
+      "family": "iterative white-box",
+      "samples": 200,
+      "attack_success_without_gate": 1.0,
+      "detection_rate": 0.0,
+      "detected_invalid_input": 0.0,
+      "detection_rate_on_successful_attacks": 0.0,
+      "residual_misclassification_among_accepted": 1.0,
+      "residual_misclassification_over_all": 1.0
+    },
+    "Square_linf8": {
+      "family": "black-box score-based",
+      "samples": 100,
+      "attack_success_without_gate": 0.36,
+      "detection_rate": 0.010000000000000009,
+      "detected_invalid_input": 0.01,
+      "detection_rate_on_successful_attacks": 0.0,
+      "residual_misclassification_among_accepted": 0.36363636363636365,
+      "residual_misclassification_over_all": 0.36
+    }
+  },
+  "attacks_legacy_threshold_0.30": {
+    "FGSM_linf2": {
+      "samples": 200,
+      "attack_success_without_gate": 0.91,
+      "detection_rate": 0.375,
+      "detected_invalid_input": 0.0,
+      "detection_rate_on_successful_attacks": 0.38461538461538464,
+      "residual_misclassification_among_accepted": 0.896,
+      "residual_misclassification_over_all": 0.56
+    },
+    "FGSM_linf4": {
+      "samples": 200,
+      "attack_success_without_gate": 0.93,
+      "detection_rate": 0.32499999999999996,
+      "detected_invalid_input": 0.0,
+      "detection_rate_on_successful_attacks": 0.3225806451612903,
+      "residual_misclassification_among_accepted": 0.9333333333333333,
+      "residual_misclassification_over_all": 0.63
+    },
+    "FGSM_linf8": {
+      "samples": 200,
+      "attack_success_without_gate": 0.87,
+      "detection_rate": 0.44499999999999995,
+      "detected_invalid_input": 0.005,
+      "detection_rate_on_successful_attacks": 0.42528735632183906,
+      "residual_misclassification_among_accepted": 0.9009009009009009,
+      "residual_misclassification_over_all": 0.5
+    },
+    "PGD_linf2": {
+      "samples": 200,
+      "attack_success_without_gate": 1.0,
+      "detection_rate": 0.31499999999999995,
+      "detected_invalid_input": 0.0,
+      "detection_rate_on_successful_attacks": 0.315,
+      "residual_misclassification_among_accepted": 1.0,
+      "residual_misclassification_over_all": 0.685
+    },
+    "PGD_linf4": {
+      "samples": 200,
+      "attack_success_without_gate": 1.0,
+      "detection_rate": 0.14,
+      "detected_invalid_input": 0.0,
+      "detection_rate_on_successful_attacks": 0.14,
+      "residual_misclassification_among_accepted": 1.0,
+      "residual_misclassification_over_all": 0.86
+    },
+    "PGD_linf8": {
+      "samples": 200,
+      "attack_success_without_gate": 1.0,
+      "detection_rate": 0.15500000000000003,
+      "detected_invalid_input": 0.0,
+      "detection_rate_on_successful_attacks": 0.155,
+      "residual_misclassification_among_accepted": 1.0,
+      "residual_misclassification_over_all": 0.845
+    },
+    "Square_linf8": {
+      "samples": 100,
+      "attack_success_without_gate": 0.36,
+      "detection_rate": 0.44999999999999996,
+      "detected_invalid_input": 0.01,
+      "detection_rate_on_successful_attacks": 0.7777777777777778,
+      "residual_misclassification_among_accepted": 0.14545454545454545,
+      "residual_misclassification_over_all": 0.08
+    }
+  },
+  "common_image_changes": {
+    "gaussian_blur_sigma1": {
+      "note": "Benign changes, reported separately from attacks",
+      "samples": 718,
+      "without_gate": {
+        "accuracy": 0.9164345403899722
+      },
+      "with_gate": {
+        "acceptance_rate": 0.9401114206128134,
+        "rejection_rate": 0.05988857938718661,
+        "rejected_invalid_input": 0.05988857938718663,
+        "rejected_suspected": 0.0,
+        "accuracy_among_accepted": 0.9259259259259259,
+        "all_scans": {
+          "correct_and_accepted": 0.8704735376044568,
+          "wrong_and_accepted": 0.06963788300835655,
+          "abstained": 0.05988857938718661
+        }
+      },
+      "per_class": {
+        "glioma": {
+          "samples": 185,
+          "recall_without_gate": 0.7243243243243244,
+          "acceptance_rate": 0.9513513513513514,
+          "recall_with_gate_abstentions_as_misses": 0.7243243243243244,
+          "recall_among_accepted": 0.7613636363636364
+        },
+        "meningioma": {
+          "samples": 179,
+          "recall_without_gate": 0.9888268156424581,
+          "acceptance_rate": 0.9050279329608939,
+          "recall_with_gate_abstentions_as_misses": 0.8938547486033519,
+          "recall_among_accepted": 0.9876543209876543
+        },
+        "notumor": {
+          "samples": 160,
+          "recall_without_gate": 1.0,
+          "acceptance_rate": 0.9,
+          "recall_with_gate_abstentions_as_misses": 0.9,
+          "recall_among_accepted": 1.0
+        },
+        "pituitary": {
+          "samples": 194,
+          "recall_without_gate": 0.9639175257731959,
+          "acceptance_rate": 0.9948453608247423,
+          "recall_with_gate_abstentions_as_misses": 0.9639175257731959,
+          "recall_among_accepted": 0.9689119170984456
+        }
+      }
+    },
+    "jpeg_q50": {
+      "note": "Benign changes, reported separately from attacks",
+      "samples": 718,
+      "without_gate": {
+        "accuracy": 0.9345403899721448
+      },
+      "with_gate": {
+        "acceptance_rate": 0.9401114206128134,
+        "rejection_rate": 0.05988857938718661,
+        "rejected_invalid_input": 0.05988857938718663,
+        "rejected_suspected": 0.0,
+        "accuracy_among_accepted": 0.9437037037037037,
+        "all_scans": {
+          "correct_and_accepted": 0.8871866295264624,
+          "wrong_and_accepted": 0.052924791086350974,
+          "abstained": 0.05988857938718661
+        }
+      },
+      "per_class": {
+        "glioma": {
+          "samples": 185,
+          "recall_without_gate": 0.772972972972973,
+          "acceptance_rate": 0.9513513513513514,
+          "recall_with_gate_abstentions_as_misses": 0.772972972972973,
+          "recall_among_accepted": 0.8125
+        },
+        "meningioma": {
+          "samples": 179,
+          "recall_without_gate": 0.994413407821229,
+          "acceptance_rate": 0.9050279329608939,
+          "recall_with_gate_abstentions_as_misses": 0.8994413407821229,
+          "recall_among_accepted": 0.9938271604938271
+        },
+        "notumor": {
+          "samples": 160,
+          "recall_without_gate": 1.0,
+          "acceptance_rate": 0.9,
+          "recall_with_gate_abstentions_as_misses": 0.9,
+          "recall_among_accepted": 1.0
+        },
+        "pituitary": {
+          "samples": 194,
+          "recall_without_gate": 0.979381443298969,
+          "acceptance_rate": 0.9948453608247423,
+          "recall_with_gate_abstentions_as_misses": 0.9742268041237113,
+          "recall_among_accepted": 0.9792746113989638
+        }
+      }
+    },
+    "jpeg_q30": {
+      "note": "Benign changes, reported separately from attacks",
+      "samples": 718,
+      "without_gate": {
+        "accuracy": 0.9206128133704735
+      },
+      "with_gate": {
+        "acceptance_rate": 0.9373259052924791,
+        "rejection_rate": 0.06267409470752094,
+        "rejected_invalid_input": 0.06267409470752089,
+        "rejected_suspected": 0.0,
+        "accuracy_among_accepted": 0.9286775631500743,
+        "all_scans": {
+          "correct_and_accepted": 0.8704735376044568,
+          "wrong_and_accepted": 0.06685236768802229,
+          "abstained": 0.06267409470752094
+        }
+      },
+      "per_class": {
+        "glioma": {
+          "samples": 185,
+          "recall_without_gate": 0.7297297297297297,
+          "acceptance_rate": 0.9513513513513514,
+          "recall_with_gate_abstentions_as_misses": 0.7297297297297297,
+          "recall_among_accepted": 0.7670454545454546
+        },
+        "meningioma": {
+          "samples": 179,
+          "recall_without_gate": 0.994413407821229,
+          "acceptance_rate": 0.8994413407821229,
+          "recall_with_gate_abstentions_as_misses": 0.8938547486033519,
+          "recall_among_accepted": 0.9937888198757764
+        },
+        "notumor": {
+          "samples": 160,
+          "recall_without_gate": 1.0,
+          "acceptance_rate": 0.89375,
+          "recall_with_gate_abstentions_as_misses": 0.89375,
+          "recall_among_accepted": 1.0
+        },
+        "pituitary": {
+          "samples": 194,
+          "recall_without_gate": 0.9690721649484536,
+          "acceptance_rate": 0.9948453608247423,
+          "recall_with_gate_abstentions_as_misses": 0.9639175257731959,
+          "recall_among_accepted": 0.9689119170984456
+        }
+      }
+    }
+  },
+  "tradeoff_held_out": {
+    "note": "Descriptive sweep on held-out data; the operating point was frozen on calibration.",
+    "rows": [
+      {
+        "threshold": 0.0001,
+        "clean_rejection": 0.34540389972144847,
+        "FGSM_linf2": 0.75,
+        "FGSM_linf4": 0.72,
+        "FGSM_linf8": 0.86,
+        "PGD_linf2": 0.48,
+        "PGD_linf4": 0.22499999999999998,
+        "PGD_linf8": 0.19499999999999995,
+        "Square_linf8": 0.8
+      },
+      {
+        "threshold": 0.00024,
+        "clean_rejection": 0.3036211699164345,
+        "FGSM_linf2": 0.71,
+        "FGSM_linf4": 0.675,
+        "FGSM_linf8": 0.83,
+        "PGD_linf2": 0.47,
+        "PGD_linf4": 0.20999999999999996,
+        "PGD_linf8": 0.19499999999999995,
+        "Square_linf8": 0.78
+      },
+      {
+        "threshold": 0.000574,
+        "clean_rejection": 0.2771587743732591,
+        "FGSM_linf2": 0.6699999999999999,
+        "FGSM_linf4": 0.65,
+        "FGSM_linf8": 0.8,
+        "PGD_linf2": 0.44499999999999995,
+        "PGD_linf4": 0.20499999999999996,
+        "PGD_linf8": 0.18500000000000005,
+        "Square_linf8": 0.77
+      },
+      {
+        "threshold": 0.001377,
+        "clean_rejection": 0.245125348189415,
+        "FGSM_linf2": 0.635,
+        "FGSM_linf4": 0.585,
+        "FGSM_linf8": 0.77,
+        "PGD_linf2": 0.41500000000000004,
+        "PGD_linf4": 0.19999999999999996,
+        "PGD_linf8": 0.18000000000000005,
+        "Square_linf8": 0.74
+      },
+      {
+        "threshold": 0.0033,
+        "clean_rejection": 0.22980501392757657,
+        "FGSM_linf2": 0.61,
+        "FGSM_linf4": 0.54,
+        "FGSM_linf8": 0.74,
+        "PGD_linf2": 0.4,
+        "PGD_linf4": 0.18999999999999995,
+        "PGD_linf8": 0.17500000000000004,
+        "Square_linf8": 0.73
+      },
+      {
+        "threshold": 0.007911,
+        "clean_rejection": 0.20752089136490248,
+        "FGSM_linf2": 0.5449999999999999,
+        "FGSM_linf4": 0.5,
+        "FGSM_linf8": 0.69,
+        "PGD_linf2": 0.395,
+        "PGD_linf4": 0.18000000000000005,
+        "PGD_linf8": 0.16500000000000004,
+        "Square_linf8": 0.71
+      },
+      {
+        "threshold": 0.018961,
+        "clean_rejection": 0.18105849582172706,
+        "FGSM_linf2": 0.495,
+        "FGSM_linf4": 0.41500000000000004,
+        "FGSM_linf8": 0.645,
+        "PGD_linf2": 0.38,
+        "PGD_linf4": 0.17000000000000004,
+        "PGD_linf8": 0.16500000000000004,
+        "Square_linf8": 0.6599999999999999
+      },
+      {
+        "threshold": 0.045448,
+        "clean_rejection": 0.1643454038997214,
+        "FGSM_linf2": 0.45999999999999996,
+        "FGSM_linf4": 0.39,
+        "FGSM_linf8": 0.61,
+        "PGD_linf2": 0.365,
+        "PGD_linf4": 0.15500000000000003,
+        "PGD_linf8": 0.16000000000000003,
+        "Square_linf8": 0.5800000000000001
+      },
+      {
+        "threshold": 0.108932,
+        "clean_rejection": 0.14345403899721454,
+        "FGSM_linf2": 0.43000000000000005,
+        "FGSM_linf4": 0.375,
+        "FGSM_linf8": 0.53,
+        "PGD_linf2": 0.33999999999999997,
+        "PGD_linf4": 0.15000000000000002,
+        "PGD_linf8": 0.16000000000000003,
+        "Square_linf8": 0.53
+      },
+      {
+        "threshold": 0.261097,
+        "clean_rejection": 0.12534818941504178,
+        "FGSM_linf2": 0.38,
+        "FGSM_linf4": 0.32999999999999996,
+        "FGSM_linf8": 0.46499999999999997,
+        "PGD_linf2": 0.32999999999999996,
+        "PGD_linf4": 0.14,
+        "PGD_linf8": 0.16000000000000003,
+        "Square_linf8": 0.45999999999999996
+      },
+      {
+        "threshold": 0.3,
+        "clean_rejection": 0.12534818941504178,
+        "FGSM_linf2": 0.375,
+        "FGSM_linf4": 0.32499999999999996,
+        "FGSM_linf8": 0.44499999999999995,
+        "PGD_linf2": 0.31499999999999995,
+        "PGD_linf4": 0.14,
+        "PGD_linf8": 0.15500000000000003,
+        "Square_linf8": 0.44999999999999996
+      },
+      {
+        "threshold": 0.625816,
+        "clean_rejection": 0.10724233983286913,
+        "FGSM_linf2": 0.32499999999999996,
+        "FGSM_linf4": 0.27,
+        "FGSM_linf8": 0.38,
+        "PGD_linf2": 0.29000000000000004,
+        "PGD_linf4": 0.125,
+        "PGD_linf8": 0.14500000000000002,
+        "Square_linf8": 0.36
+      },
+      {
+        "threshold": 1.5,
+        "clean_rejection": 0.0821727019498607,
+        "FGSM_linf2": 0.20999999999999996,
+        "FGSM_linf4": 0.12,
+        "FGSM_linf8": 0.20499999999999996,
+        "PGD_linf2": 0.22499999999999998,
+        "PGD_linf4": 0.11499999999999999,
+        "PGD_linf8": 0.11499999999999999,
+        "Square_linf8": 0.10999999999999999
+      },
+      {
+        "threshold": 1.9999999238776172,
+        "clean_rejection": 0.06128133704735372,
+        "FGSM_linf2": 0.0,
+        "FGSM_linf4": 0.0,
+        "FGSM_linf8": 0.0050000000000000044,
+        "PGD_linf2": 0.010000000000000009,
+        "PGD_linf4": 0.010000000000000009,
+        "PGD_linf8": 0.0,
+        "Square_linf8": 0.010000000000000009
+      }
+    ]
+  },
+  "latency_ms": {
+    "gate_mean": 110.19412228409523,
+    "gate_p50": 113.63320000054955,
+    "gate_p95": 162.68055999880738,
+    "classification_only_mean": 31.32270999998582,
+    "device": "cpu",
+    "samples": 718
+  },
+  "coverage": [
+    {
+      "family": "FGSM",
+      "norm": "Linf",
+      "budget": 1,
+      "status": "Not evaluated"
+    },
+    {
+      "family": "FGSM",
+      "norm": "Linf",
+      "budget": 2,
+      "status": "Evaluated"
+    },
+    {
+      "family": "FGSM",
+      "norm": "Linf",
+      "budget": 4,
+      "status": "Evaluated"
+    },
+    {
+      "family": "FGSM",
+      "norm": "Linf",
+      "budget": 8,
+      "status": "Evaluated"
+    },
+    {
+      "family": "FGSM",
+      "norm": "Linf",
+      "budget": 16,
+      "status": "Not evaluated"
+    },
+    {
+      "family": "FGSM",
+      "norm": "L2",
+      "budget": "any",
+      "status": "Not evaluated"
+    },
+    {
+      "family": "PGD",
+      "norm": "Linf",
+      "budget": 1,
+      "status": "Not evaluated"
+    },
+    {
+      "family": "PGD",
+      "norm": "Linf",
+      "budget": 2,
+      "status": "Evaluated"
+    },
+    {
+      "family": "PGD",
+      "norm": "Linf",
+      "budget": 4,
+      "status": "Evaluated"
+    },
+    {
+      "family": "PGD",
+      "norm": "Linf",
+      "budget": 8,
+      "status": "Evaluated"
+    },
+    {
+      "family": "PGD",
+      "norm": "Linf",
+      "budget": 16,
+      "status": "Not evaluated"
+    },
+    {
+      "family": "PGD",
+      "norm": "L2",
+      "budget": "any",
+      "status": "Not evaluated"
+    },
+    {
+      "family": "Square",
+      "norm": "Linf",
+      "budget": 2,
+      "status": "Not evaluated"
+    },
+    {
+      "family": "Square",
+      "norm": "Linf",
+      "budget": 4,
+      "status": "Not evaluated"
+    },
+    {
+      "family": "Square",
+      "norm": "Linf",
+      "budget": 8,
+      "status": "Evaluated"
+    },
+    {
+      "family": "Square",
+      "norm": "Linf",
+      "budget": 16,
+      "status": "Not evaluated"
+    },
+    {
+      "family": "Square",
+      "norm": "L2",
+      "budget": "any",
+      "status": "Not evaluated"
+    },
+    {
+      "family": "Gate-adaptive (e.g. BPDA/EOT through squeezers)",
+      "norm": "Linf",
+      "budget": "any",
+      "status": "Not evaluated"
+    },
+    {
+      "family": "Gate-adaptive (e.g. BPDA/EOT through squeezers)",
+      "norm": "L2",
+      "budget": "any",
+      "status": "Not evaluated"
+    }
+  ],
+  "runtime_s": 616.0
+}

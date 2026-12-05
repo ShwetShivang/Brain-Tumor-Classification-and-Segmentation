@@ -1,0 +1,15 @@
+{
+  "squeeze_l1_threshold": 0.9184241685325105,
+  "rule": "smallest observed max-squeeze-L1 flagging <= target of input-valid clean calibration scans",
+  "protocol_note": "v2 rule (input-valid scope) adopted after v1 (total-rejection scope) froze the threshold at 2.0 because input validation alone rejected 6.0% of calibration scans; v1 results kept in results/robustness/superseded_v1.",
+  "clean_calibration_samples": 750,
+  "input_invalid": 45,
+  "target_clean_rejection": 0.05,
+  "scope": "valid",
+  "checkpoint": {
+    "path": "checkpoints/cnn_best.pth",
+    "sha256": "d8c3819b7f870c4a50ca0393c3fe6b97e3c1b06a79ac361065c66a0188d8b5d1"
+  },
+  "calibration_ids_sha256": "ad6381384f147c1917ce7713f4e0817a08acdc79a2db6ed36ee3e2497e80bb4c",
+  "frozen_utc": "2026-11-21T17:35:59+00:00"
+}

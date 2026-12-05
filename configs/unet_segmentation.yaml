@@ -1,0 +1,36 @@
+# U-Net Segmentation Configuration (Phase 2)
+model:
+  encoder: "resnet34"
+  encoder_pretrained: true
+  in_channels: 1  # grayscale FLAIR slices
+  out_channels: 1  # binary whole-tumor mask
+  activation: null  # raw logits, sigmoid in the loss
+
+training:
+  batch_size: 16
+  epochs: 16
+  learning_rate: 0.0003
+  min_learning_rate: 0.000001
+  weight_decay: 0.0001
+  optimizer: "adamw"
+  scheduler: "cosine"          # linear warmup, then cosine, stepped per iteration
+  warmup_epochs: 1
+  early_stopping_patience: 5
+  gradient_clip_max_norm: 1.0
+  loss: "dice_bce"
+  dice_weight: 0.5
+  bce_weight: 0.5
+  val_split: 0.2               # fraction of BraTS cases held out
+  samples_per_epoch: 15000     # random training slices drawn per epoch
+
+augmentation:   # applied in src/data/segmentation_dataset.default_transform
+  train:
+    horizontal_flip: 0.5
+    vertical_flip: 0.5
+    rotate90: 0.5
+    rotation_limit: 20
+    elastic_transform: true
+
+data:
+  min_tumor_fraction: 0.001    # slices above this tumor fraction are positives
+  negative_ratio: 0.3          # tumor-free brain slices per positive slice

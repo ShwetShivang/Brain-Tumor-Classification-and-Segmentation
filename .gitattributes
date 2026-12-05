@@ -1,0 +1,4 @@
+checkpoints/*_best.pth filter=lfs diff=lfs merge=lfs -text
+
+*.pdf binary
+*.png binary

@@ -1,0 +1,72 @@
+NeuroLens research inference report
+====================================
+Research classification only
+
+RUN
+  Timestamp (UTC): 2026-11-24T16:21:26+00:00
+  Entry point:     report CLI
+  Device:          cuda
+
+IMAGE
+  Identifier:      img-973f839997e1
+  SHA-256:         973f839997e1723b8de874923999325b45e8c96cc031dbf78342fbf42262aa31
+  Dimensions:      512 x 512 px, 3 channels
+  Filename:        omitted for anonymity
+
+MODELS AND CHECKPOINTS
+  CNN   efficientnet_b0 - checkpoints/cnn_best.pth (epoch 18, best_val_f1 0.9906420246727692)
+        sha256 672e58da5fd72f1cac76dbb2a7e4fa13ef3bbbef3f8ed9be624856305680f3b6
+  VIT   vit_base_patch16_224 - checkpoints/vit_best.pth (epoch 14)
+        sha256 aa571b5baea83fdf50590bb6c980378432a5c8c98dfd82e4ebc7a3802559ec58
+  UNET  resnet34 - checkpoints/unet_best.pth (epoch 13)
+        sha256 098cabdcaddba5aaf55b94de0369d8404869473d99b97a0d45a206498d5d399f
+
+PREPROCESSING
+  decode: JPEG or PNG (max 10 MiB, 16 MP) decoded with OpenCV to 8-bit RGB; grayscale replicated to 3 channels
+  classifier_input: Resize to 224x224 (bilinear), ImageNet mean/std normalization
+  segmentation_input: Grayscale, 1-99th percentile intensity scaling, resize to 256x256
+
+UPLOAD GATE
+  Decision: SCREENING_PASSED
+  Thresholds: logit_drift_threshold 1.552100121974945, min_confidence_margin 1.099236037582159, noise_collapse_threshold 0.40093548946949265, model_disagreement_threshold 0.35, require_model_agreement False
+  Threshold provenance: results/robustness/frozen_thresholds.json (joint 5% clean flag target on 705 input-valid calibration scans; signals chosen on the calibration-split dev set; cnn_best.pth sha256 672e58da5fd7; frozen 2026-11-24T14:49:22+00:00)
+  Checks performed:
+    - input_validation/decode: PASSED
+      Decoded as 8-bit RGB.
+    - input_validation/min_dimension: PASSED [value 512.000, threshold 128.000]
+      Shortest side is 512 px (minimum 128 px).
+    - input_validation/grayscale_contrast: PASSED [value 45.568, threshold 10.000]
+      Grayscale standard deviation is 45.6 (minimum 10).
+    - input_validation/channel_consistency: PASSED [value 0.000, threshold 6.000]
+      RGB channels differ by up to 0 intensity levels (maximum 6).
+    - input_validation/dark_border: PASSED [value 13.609, threshold 45.000]
+      Mean intensity of the outer 8% border is 13.6 (maximum 45).
+    - robustness/logit_squeeze_drift: PASSED [value 0.224, threshold 1.552]
+      Largest CNN logit change under bit-depth, median and JPEG squeezing is 0.22 (maximum 1.55).
+    - robustness/confidence_margin: PASSED [value 3.421, threshold 1.099]
+      Top-1 minus runner-up logit is 3.42 (minimum 1.10).
+    - robustness/noise_margin_collapse: PASSED [value -0.008, threshold 0.401]
+      Under small Gaussian noise the margin falls by -0.01 of its clean value (maximum 0.40).
+    - robustness/cnn_vit_agreement: UNAVAILABLE
+      CNN/ViT agreement check disabled (upload_security.model_agreement_check: false; threshold not calibrated). Agreement check not run.
+  Note: A reference-free screen measures score instability; it cannot establish that an attacker modified the scan.
+
+CLASSIFICATION (CNN softmax, four classes)
+  Highest-scoring class: meningioma
+    glioma       2.9618%
+    meningioma  91.2705%
+    notumor      2.9830%
+    pituitary    2.7847%
+
+EXPLANATIONS
+  Grad-CAM: available (target class meningioma, layer conv_head)
+    Grad-CAM weights the CNN's final convolutional feature maps (conv_head) by the gradient of the predicted-class score and upsamples the positive part to the image. Warmer regions contributed more to that class score. It is a model-attribution map, not a segmentation: it does not delineate or verify tumor tissue.
+  U-Net segmentation: available
+    Research overlay from a U-Net trained on BraTS 2021 FLAIR slices (validation Dice 0.85 on held-out BraTS cases). Uploaded slices are usually other MRI sequences: on Nickparvar test JPEGs it marks tumor on 54% of no-tumor scans. Do not read the outline as a tumor boundary.
+    Dice / IoU: not computed (no matched reference mask)
+
+LIMITATIONS
+  - Research use only. This is not a clinical diagnosis and must not guide treatment.
+  - Class probabilities are the CNN's softmax outputs for one 2D slice; they are not calibrated risk estimates.
+  - Grad-CAM shows model attribution, not tumor location or extent.
+  - The upload screen is reference-free: passing it does not prove the image is unmodified, and failing it does not prove an attack.

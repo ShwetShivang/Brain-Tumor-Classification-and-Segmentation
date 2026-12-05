@@ -1,0 +1,16 @@
+Model: CNN
+Checkpoint: checkpoints/cnn_best.pth
+Split: test, Samples: 1600
+
+              precision    recall  f1-score   support
+
+      glioma       0.99      0.87      0.93       400
+  meningioma       0.92      0.99      0.95       400
+     notumor       0.96      1.00      0.98       400
+   pituitary       0.99      1.00      1.00       400
+
+    accuracy                           0.96      1600
+   macro avg       0.97      0.96      0.96      1600
+weighted avg       0.97      0.96      0.96      1600
+
+Without Training near-duplicates (1022 of 1600): accuracy 0.9481, macro F1 0.9107

@@ -1,0 +1,209 @@
+{
+  "schema": "neurolens.research-report/2.0",
+  "purpose": "Research classification only",
+  "run": {
+    "timestamp_utc": "2026-11-24T16:09:46+00:00",
+    "entry_point": "upload",
+    "device": "cpu",
+    "latency_ms": {
+      "input_validation": 92.2,
+      "cnn_signals": 558.56,
+      "total": 651.33,
+      "pipeline_total": 2757.53
+    }
+  },
+  "image": {
+    "identifier": "img-5a743e10f894",
+    "sha256": "5a743e10f894f426ba66ad637f38cd9246dae2ab6c5ad688316df12d45c0c5fc",
+    "width": 512,
+    "height": 512,
+    "channels": 3,
+    "original_filename": "omitted for anonymity"
+  },
+  "models": {
+    "cnn": {
+      "available": true,
+      "checkpoint": "checkpoints/cnn_best.pth",
+      "architecture": "efficientnet_b0",
+      "sha256": "672e58da5fd72f1cac76dbb2a7e4fa13ef3bbbef3f8ed9be624856305680f3b6",
+      "size_bytes": 16348125,
+      "epoch": 18,
+      "best_val_f1": 0.9906420246727692
+    },
+    "vit": {
+      "available": true,
+      "checkpoint": "checkpoints/vit_best.pth",
+      "architecture": "vit_base_patch16_224",
+      "sha256": "aa571b5baea83fdf50590bb6c980378432a5c8c98dfd82e4ebc7a3802559ec58",
+      "size_bytes": 343269933,
+      "epoch": 14
+    },
+    "unet": {
+      "available": true,
+      "checkpoint": "checkpoints/unet_best.pth",
+      "architecture": "resnet34",
+      "sha256": "098cabdcaddba5aaf55b94de0369d8404869473d99b97a0d45a206498d5d399f",
+      "size_bytes": 97900051,
+      "epoch": 13
+    }
+  },
+  "preprocessing": {
+    "decode": "JPEG or PNG (max 10 MiB, 16 MP) decoded with OpenCV to 8-bit RGB; grayscale replicated to 3 channels",
+    "classifier_input": "Resize to 224x224 (bilinear), ImageNet mean/std normalization",
+    "segmentation_input": "Grayscale, 1-99th percentile intensity scaling, resize to 256x256"
+  },
+  "gate": {
+    "decision": "SCREENING_PASSED",
+    "checks": [
+      {
+        "name": "decode",
+        "stage": "input_validation",
+        "status": "passed",
+        "detail": "Decoded as 8-bit RGB.",
+        "value": null,
+        "threshold": null
+      },
+      {
+        "name": "min_dimension",
+        "stage": "input_validation",
+        "status": "passed",
+        "detail": "Shortest side is 512 px (minimum 128 px).",
+        "value": 512.0,
+        "threshold": 128
+      },
+      {
+        "name": "grayscale_contrast",
+        "stage": "input_validation",
+        "status": "passed",
+        "detail": "Grayscale standard deviation is 36.3 (minimum 10).",
+        "value": 36.335491600543875,
+        "threshold": 10
+      },
+      {
+        "name": "channel_consistency",
+        "stage": "input_validation",
+        "status": "passed",
+        "detail": "RGB channels differ by up to 0 intensity levels (maximum 6).",
+        "value": 0.0,
+        "threshold": 6
+      },
+      {
+        "name": "dark_border",
+        "stage": "input_validation",
+        "status": "passed",
+        "detail": "Mean intensity of the outer 8% border is 0.3 (maximum 45).",
+        "value": 0.33871886489565534,
+        "threshold": 45
+      },
+      {
+        "name": "logit_squeeze_drift",
+        "stage": "robustness",
+        "status": "passed",
+        "detail": "Largest CNN logit change under bit-depth, median and JPEG squeezing is 0.53 (maximum 1.55).",
+        "value": 0.5258405059576035,
+        "threshold": 1.552100121974945
+      },
+      {
+        "name": "confidence_margin",
+        "stage": "robustness",
+        "status": "passed",
+        "detail": "Top-1 minus runner-up logit is 3.02 (minimum 1.10).",
+        "value": 3.020220160484314,
+        "threshold": 1.099236037582159
+      },
+      {
+        "name": "noise_margin_collapse",
+        "stage": "robustness",
+        "status": "passed",
+        "detail": "Under small Gaussian noise the margin falls by 0.03 of its clean value (maximum 0.40).",
+        "value": 0.03131367191803203,
+        "threshold": 0.40093548946949265
+      },
+      {
+        "name": "cnn_vit_agreement",
+        "stage": "robustness",
+        "status": "unavailable",
+        "detail": "CNN/ViT agreement check disabled (upload_security.model_agreement_check: false; threshold not calibrated). Agreement check not run.",
+        "value": null,
+        "threshold": null
+      }
+    ],
+    "thresholds": {
+      "logit_drift_threshold": 1.552100121974945,
+      "min_confidence_margin": 1.099236037582159,
+      "noise_collapse_threshold": 0.40093548946949265,
+      "model_disagreement_threshold": 0.35,
+      "require_model_agreement": false
+    },
+    "threshold_provenance": "results/robustness/frozen_thresholds.json (joint 5% clean flag target on 705 input-valid calibration scans; signals chosen on the calibration-split dev set; cnn_best.pth sha256 672e58da5fd7; frozen 2026-11-24T14:49:22+00:00)",
+    "signals": {
+      "logit_squeeze_drift": 0.5258405059576035,
+      "confidence_margin": 3.020220160484314,
+      "noise_margin_collapse": 0.03131367191803203
+    },
+    "cnn_vit_l1": null,
+    "limitation": "A reference-free screen measures score instability; it cannot establish that an attacker modified the scan."
+  },
+  "classification": {
+    "model": "cnn",
+    "predicted_class": "glioma",
+    "probabilities": {
+      "glioma": 0.8901422619819641,
+      "meningioma": 0.035974785685539246,
+      "notumor": 0.043430447578430176,
+      "pituitary": 0.030452515929937363
+    },
+    "second_opinion": {
+      "model": "vit",
+      "predicted_class": "glioma",
+      "probabilities": {
+        "glioma": 0.9328410625457764,
+        "meningioma": 0.023287039250135422,
+        "notumor": 0.021269842982292175,
+        "pituitary": 0.02260194905102253
+      }
+    }
+  },
+  "explanations": {
+    "grad_cam": {
+      "available": true,
+      "target_class": "glioma",
+      "layer": "conv_head",
+      "description": "Grad-CAM weights the CNN's final convolutional feature maps (conv_head) by the gradient of the predicted-class score and upsamples the positive part to the image. Warmer regions contributed more to that class score. It is a model-attribution map, not a segmentation: it does not delineate or verify tumor tissue."
+    },
+    "segmentation": {
+      "available": true,
+      "reason": null,
+      "domain_note": "Research overlay from a U-Net trained on BraTS 2021 FLAIR slices (validation Dice 0.85 on held-out BraTS cases). Uploaded slices are usually other MRI sequences: on Nickparvar test JPEGs it marks tumor on 54% of no-tumor scans. Do not read the outline as a tumor boundary.",
+      "dice": null,
+      "iou": null,
+      "reference_mask": "No reference mask supplied",
+      "findings": {
+        "detected": true,
+        "regions": 1,
+        "area_px": 3883,
+        "area_percent_of_image": 1.48,
+        "area_percent_of_head": 2.55,
+        "bounding_box_px": {
+          "width": 81,
+          "height": 61
+        },
+        "centroid_percent": {
+          "x": 74.2,
+          "y": 33.2
+        },
+        "position": "upper-right part of the image",
+        "orientation_note": "Positions are in image coordinates (as displayed). The upload stores no patient orientation, so image-left is not necessarily patient-left.",
+        "physical_size": "Physical size unavailable: the upload carries no pixel spacing."
+      }
+    }
+  },
+  "limitations": [
+    "Research use only. This is not a clinical diagnosis and must not guide treatment.",
+    "Class probabilities are the CNN's softmax outputs for one 2D slice; they are not calibrated risk estimates.",
+    "Grad-CAM shows model attribution, not tumor location or extent; measured against expert masks it rarely points at the tumor.",
+    "The U-Net tumor region is a research segmentation (Dice 0.77 on unseen patients), not a clinical measurement.",
+    "The upload screen is reference-free: passing it does not prove the image is unmodified, and failing it does not prove an attack.",
+    "JPEG/PNG uploads carry no pixel spacing, patient orientation or sequence information: tumor-region sizes are in pixels and positions are in image coordinates, not physical or anatomical units."
+  ]
+}

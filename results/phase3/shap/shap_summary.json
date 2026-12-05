@@ -1,0 +1,114 @@
+{
+  "explainer": "shap.GradientExplainer",
+  "shap_version": "0.52.0",
+  "checkpoint": "checkpoints/cnn_best.pth",
+  "background": 50,
+  "nsamples": 50,
+  "seed": 42,
+  "samples": [
+    {
+      "path": "data\\raw\\nickparvar\\Testing\\glioma\\Te-gl_386.jpg",
+      "true_class": "glioma",
+      "predicted_class": "glioma",
+      "probability": 0.9061022996902466,
+      "sum_shap_predicted_class": 1.6603862830515261,
+      "mean_abs_shap_by_class": {
+        "glioma": 0.0008995332520829259,
+        "meningioma": 0.0006573854486658659,
+        "notumor": 0.0009504409686180923,
+        "pituitary": 0.0006880535619229698
+      }
+    },
+    {
+      "path": "data\\raw\\nickparvar\\Testing\\glioma\\Te-gl_3.jpg",
+      "true_class": "glioma",
+      "predicted_class": "glioma",
+      "probability": 0.884806215763092,
+      "sum_shap_predicted_class": 2.0302460171519527,
+      "mean_abs_shap_by_class": {
+        "glioma": 0.0008061627872236671,
+        "meningioma": 0.0007313516373513701,
+        "notumor": 0.0007558197996101666,
+        "pituitary": 0.000656240052041077
+      }
+    },
+    {
+      "path": "data\\raw\\nickparvar\\Testing\\pituitary\\Te-pi_142.jpg",
+      "true_class": "pituitary",
+      "predicted_class": "pituitary",
+      "probability": 0.7409142851829529,
+      "sum_shap_predicted_class": 1.4071197133238431,
+      "mean_abs_shap_by_class": {
+        "glioma": 0.0013876889640965454,
+        "meningioma": 0.0011554631630384708,
+        "notumor": 0.0009006377579753723,
+        "pituitary": 0.0011013213659080813
+      }
+    },
+    {
+      "path": "data\\raw\\nickparvar\\Testing\\pituitary\\Te-pi_151.jpg",
+      "true_class": "pituitary",
+      "predicted_class": "pituitary",
+      "probability": 0.8444838523864746,
+      "sum_shap_predicted_class": 2.6236125598046445,
+      "mean_abs_shap_by_class": {
+        "glioma": 0.0015344927581327954,
+        "meningioma": 0.0009749739984235908,
+        "notumor": 0.0008877084380377222,
+        "pituitary": 0.0018985112839156116
+      }
+    },
+    {
+      "path": "data\\raw\\nickparvar\\Testing\\pituitary\\Te-pi_213.jpg",
+      "true_class": "pituitary",
+      "predicted_class": "pituitary",
+      "probability": 0.8947012424468994,
+      "sum_shap_predicted_class": 2.1791173535919537,
+      "mean_abs_shap_by_class": {
+        "glioma": 0.0014871281447240703,
+        "meningioma": 0.001287598572585672,
+        "notumor": 0.0009600486286645873,
+        "pituitary": 0.0011055414985940521
+      }
+    },
+    {
+      "path": "data\\raw\\nickparvar\\Testing\\glioma\\Te-gl_109.jpg",
+      "true_class": "glioma",
+      "predicted_class": "meningioma",
+      "probability": 0.8931717872619629,
+      "sum_shap_predicted_class": 0.9595684384054364,
+      "mean_abs_shap_by_class": {
+        "glioma": 0.0007936251767439805,
+        "meningioma": 0.0008493969817918756,
+        "notumor": 0.0008402576315660005,
+        "pituitary": 0.0006858894523552413
+      }
+    },
+    {
+      "path": "data\\raw\\nickparvar\\Testing\\pituitary\\Te-pi_175.jpg",
+      "true_class": "pituitary",
+      "predicted_class": "pituitary",
+      "probability": 0.8308073878288269,
+      "sum_shap_predicted_class": 1.776995365623751,
+      "mean_abs_shap_by_class": {
+        "glioma": 0.0011493675502174702,
+        "meningioma": 0.001061541353220943,
+        "notumor": 0.0008755710245058039,
+        "pituitary": 0.0009862799696042385
+      }
+    },
+    {
+      "path": "data\\raw\\nickparvar\\Testing\\pituitary\\Te-pi_165.jpg",
+      "true_class": "pituitary",
+      "predicted_class": "pituitary",
+      "probability": 0.8688232898712158,
+      "sum_shap_predicted_class": 2.1857328042474697,
+      "mean_abs_shap_by_class": {
+        "glioma": 0.0011886925443799152,
+        "meningioma": 0.001005870462896779,
+        "notumor": 0.0008608881007417478,
+        "pituitary": 0.0009466546582667364
+      }
+    }
+  ]
+}

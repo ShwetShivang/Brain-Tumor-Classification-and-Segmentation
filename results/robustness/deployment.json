@@ -1,0 +1,11 @@
+{
+  "deployed_utc": "2026-11-24T14:58:36+00:00",
+  "candidate": "checkpoints\\candidates\\cnn_v2.pth",
+  "deployed_sha256": "672e58da5fd72f1cac76dbb2a7e4fa13ef3bbbef3f8ed9be624856305680f3b6",
+  "previous_archived_as": "checkpoints/archive/cnn_v1_per_image_split.pth",
+  "thresholds": {
+    "logit_drift_threshold": 1.552100121974945,
+    "min_confidence_margin": 1.099236037582159,
+    "noise_collapse_threshold": 0.40093548946949265
+  }
+}

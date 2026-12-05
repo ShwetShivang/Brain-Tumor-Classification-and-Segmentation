@@ -1,0 +1,16 @@
+Model: VIT
+Checkpoint: checkpoints/vit_best.pth
+Split: test, Samples: 1600
+
+              precision    recall  f1-score   support
+
+      glioma       1.00      0.84      0.91       400
+  meningioma       0.91      0.99      0.95       400
+     notumor       0.94      1.00      0.97       400
+   pituitary       0.99      1.00      0.99       400
+
+    accuracy                           0.96      1600
+   macro avg       0.96      0.96      0.95      1600
+weighted avg       0.96      0.96      0.95      1600
+
+Without Training near-duplicates (1022 of 1600): accuracy 0.9344, macro F1 0.8845

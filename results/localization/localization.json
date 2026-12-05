@@ -1,0 +1,44 @@
+{
+  "test_set": {
+    "tumor_slices": 478,
+    "healthy_slices": 400,
+    "source": "Figshare test patients (patient split) + Nickparvar Testing/notumor"
+  },
+  "unet": {
+    "checkpoint": "checkpoints\\candidates\\unet_figshare.pth",
+    "mean_dice": 0.7666111261512629,
+    "median_dice": 0.882382543728446,
+    "mean_iou": 0.6787725144942559,
+    "per_class_dice": {
+      "glioma": 0.6545766917138214,
+      "meningioma": 0.9133615703639338,
+      "pituitary": 0.8008073999710472
+    },
+    "detected_share": 0.9414225941422594,
+    "healthy_slices_with_any_mark": 0.0025,
+    "healthy_mean_marked_area": 7.944915254237288e-06
+  },
+  "grad_cam": {
+    "conv_head (7x7, pre-activation)": {
+      "pointing_game": 0.0041841004184100415,
+      "heat_inside_mask": 0.0025973381253346114,
+      "top_area_dice": 0.0024564661241879004
+    },
+    "bn2 (7x7, post-activation)": {
+      "pointing_game": 0.03765690376569038,
+      "heat_inside_mask": 0.03491190325931335,
+      "top_area_dice": 0.034651886613630514
+    },
+    "blocks[5] (7x7)": {
+      "pointing_game": 0.0020920502092050207,
+      "heat_inside_mask": 0.00039610579577147747,
+      "top_area_dice": 0.000150901982303313
+    },
+    "blocks[4] (14x14)": {
+      "pointing_game": 0.016736401673640166,
+      "heat_inside_mask": 0.012154653606574058,
+      "top_area_dice": 0.019053950065035886
+    }
+  },
+  "center_point_baseline": 0.20711297071129708
+}

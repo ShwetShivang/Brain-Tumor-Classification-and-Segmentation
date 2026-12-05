@@ -1,0 +1,28 @@
+{
+  "thresholds": {
+    "logit_drift_threshold": 13.34925651550293,
+    "min_confidence_margin": 1.6052460670471191,
+    "noise_collapse_threshold": 2.6583951755895603
+  },
+  "clean_calibration_samples": 750,
+  "input_invalid": 45,
+  "target_clean_flag_rate": 0.05,
+  "calibration_flag_rate": 0.04680851063829787,
+  "per_signal_tail_quantile": 0.021306818181818038,
+  "signals": [
+    "logit_squeeze_drift",
+    "confidence_margin",
+    "noise_margin_collapse"
+  ],
+  "noise": {
+    "noise_sigma": 2.0,
+    "noise_samples": 16
+  },
+  "checkpoint": {
+    "path": "checkpoints/cnn_best.pth",
+    "sha256": "d8c3819b7f870c4a50ca0393c3fe6b97e3c1b06a79ac361065c66a0188d8b5d1"
+  },
+  "design_selection": "Signals chosen on a calibration-split development attack set (data/benchmarks/nickparvar_dev_calibration); held-out data was not used.",
+  "calibration_ids_sha256": "ad6381384f147c1917ce7713f4e0817a08acdc79a2db6ed36ee3e2497e80bb4c",
+  "frozen_utc": "2026-11-21T21:09:27+00:00"
+}

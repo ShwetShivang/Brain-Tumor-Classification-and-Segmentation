@@ -1,0 +1,37 @@
+# CNN Classifier Configuration (Phase 1)
+model:
+  name: "efficientnet_b0"
+  pretrained: true
+  num_classes: 4
+  dropout: 0.3
+  freeze_backbone_epochs: 1  # train only the head for the first N epochs
+
+training:
+  batch_size: 32
+  epochs: 20
+  learning_rate: 0.0003
+  min_learning_rate: 0.000001
+  weight_decay: 0.0001
+  optimizer: "adamw"
+  scheduler: "cosine"          # linear warmup, then cosine, stepped per iteration
+  warmup_epochs: 1
+  early_stopping_patience: 6
+  gradient_clip_max_norm: 1.0
+  label_smoothing: 0.1
+  class_weights: true
+  ema_decay: 0.999             # validate and save an exponential moving average of the weights
+  selection_metric: "macro_f1"
+
+augmentation:
+  train:
+    horizontal_flip: 0.5
+    vertical_flip: 0.0
+    rotation_limit: 15
+    scale_limit: 0.1
+    translate_limit: 0.05
+    brightness_limit: 0.2
+    contrast_limit: 0.2
+    random_erasing: 0.0
+    normalize: true  # ImageNet stats
+  val:
+    normalize: true
